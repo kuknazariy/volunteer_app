@@ -50,3 +50,8 @@ supabase.env
 
 # Firebase Hosting cache
 .firebase/
+
+# Firebase agent skills (локальні, не частина проєкту)
+.agents/
+.claude/
+skills-lock.json
