@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOrganizer(eventId) {
+      return signedIn() &&
+        get(/databases/$(database)/documents/events/$(eventId)).data.organizerId == request.auth.uid;
+    }
+
+    // Заходи: переглядають усі авторизовані, створюють і змінюють лише автор
+    match /events/{eventId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.organizerId == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.organizerId == request.auth.uid;
+
+      // Волонтери заходу (підколекція): керує лише організатор заходу
+      match /volunteers/{volunteerId} {
+        allow read: if signedIn();
+        allow create, update, delete: if isOrganizer(eventId);
+      }
+    }
+
+    // Запит collectionGroup('volunteers') для екрана Volunteers
+    match /{path=**}/volunteers/{volunteerId} {
+      allow read: if signedIn();
+    }
+
+    // Завдання: читають усі авторизовані, редагує організатор заходу;
+    // змінювати лише статус (перетягування на дошці) може будь-який авторизований користувач
+    match /tasks/{taskId} {
+      allow read: if signedIn();
+      allow create: if isOrganizer(request.resource.data.eventId);
+      allow update: if isOrganizer(resource.data.eventId) ||
+        (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+      allow delete: if isOrganizer(resource.data.eventId);
+    }
+  }
+}

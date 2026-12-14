@@ -1,0 +1,27 @@
+name: volunteer_app
+description: Volunteer Event Organizer
+publish_to: 'none'
+version: 1.0.0
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  # Актуальні версії підставляє команда:
+  # flutter pub add firebase_core firebase_auth firebase_analytics sentry_flutter provider shared_preferences
+  firebase_core: any
+  firebase_auth: any
+  firebase_analytics: any
+  sentry_flutter: any
+  provider: ^6.1.5+1
+  shared_preferences: ^2.5.6
+  cloud_firestore: ^7.2.0
+  firebase_storage: ^14.1.0
+  image_picker: ^1.2.4
+  http: ^1.6.0
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
