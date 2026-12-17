@@ -1,4 +1,4 @@
-# Volunteer Event Organizer (Flutter Web)
+# Volunteer Event Organizer (Flutter Web)ф
 
 Застосунок для організації волонтерських заходів: Firebase Auth, Cloud Firestore,
 Supabase Storage, Provider.
